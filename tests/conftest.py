@@ -12,7 +12,7 @@ from os.path import dirname, exists, join
 import pytest
 
 
-@pytest.yield_fixture()
+@pytest.fixture()
 def tmpdir():
     """Temporary directory."""
     path = tempfile.mkdtemp()
@@ -56,7 +56,7 @@ def bundledir2(sourcedir):
     return join(sourcedir, "bundle2")
 
 
-@pytest.yield_fixture()
+@pytest.fixture()
 def destdir(tmpdir):
     """Get example output directory."""
     dst = join(tmpdir, "simple")
@@ -118,14 +118,14 @@ def check_webpack_installation():
     command = "npm list {where} {pkg}"
 
     # webpack and webpack-cli must be installed both globally or locally
-    same_scope = dict(globally=[], locally=[])
+    same_scope = {"globally": [], "locally": []}
     for where, scope in [("-g", "globally"), ("", "locally")]:
         for pkg in ["webpack", "webpack-cli"]:
             # check local installation
             cmd = command.format(where=where, pkg=pkg)
             try:
                 subprocess.check_call(cmd.split(" "))
-            except subprocess.CalledProcessError as exc:
+            except subprocess.CalledProcessError:
                 same_scope[scope].append(1)
             else:
                 same_scope[scope].append(0)
